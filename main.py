@@ -18,7 +18,23 @@ LINE = (
 )
 
 
+def validate_one_line_roast(line: str) -> None:
+    """Gate: the roast must be exactly one sentence, 1-200 characters.
+
+    One sentence means a single terminal period, no '?' and no '!'.
+    Raises ValueError with a clear message if the gate fails.
+    """
+    if not 1 <= len(line) <= 200:
+        raise ValueError(f"roast must be 1-200 characters, got {len(line)}")
+    if line.count(".") != 1 or "?" in line or "!" in line:
+        raise ValueError(
+            "roast must be exactly one sentence "
+            "(one terminal period, no '?' or '!')"
+        )
+
+
 def main() -> int:
+    validate_one_line_roast(LINE)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
